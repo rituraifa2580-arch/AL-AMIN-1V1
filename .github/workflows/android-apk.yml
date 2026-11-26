@@ -19,12 +19,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install matching Android SDK packages
+        run: |
+          set -eux
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses
+          sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+
       - name: Verify Android setup
         run: |
           set -eux
           godot --version
           java -version
-          ls -la /usr/lib/android-sdk/build-tools/33.0.2
+          ls -la /usr/lib/android-sdk/build-tools/35.0.0
+          ls -la /usr/lib/android-sdk/platforms/android-35
           ls -la /root/.config/godot/
           ls -la /root/debug.keystore
           ls -la /root/.local/share/godot/export_templates/4.4.stable/
