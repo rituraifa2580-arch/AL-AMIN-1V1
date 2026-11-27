@@ -38,6 +38,21 @@ jobs:
           ls -la /root/debug.keystore
           ls -la /root/.local/share/godot/export_templates/4.4.stable/
 
+      - name: Configure Godot Android SDK paths
+        run: |
+          set -eux
+          mkdir -p /root/.config/godot
+          cat > /root/.config/godot/editor_settings-4.4.tres <<'EOF'
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          settings = {
+          "export/android/android_sdk_path": "/usr/lib/android-sdk",
+          "export/android/java_sdk_path": "/usr/lib/jvm/java-17-openjdk-amd64"
+          }
+          EOF
+          cat /root/.config/godot/editor_settings-4.4.tres
+
       - name: Import project
         run: godot --headless --editor --path . --quit
 
